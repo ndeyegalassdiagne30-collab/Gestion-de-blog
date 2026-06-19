@@ -7,26 +7,6 @@
     Pas d'algorithme, pas de buzz.
   </p>
 
-  <!-- Stats -->
-  <div class="grid grid-cols-4 gap-6 mb-16 border-t border-b border-gray-200 py-8">
-    <div class="text-center">
-      <div class="text-2xl font-serif font-bold"><?=$stats["nb_articles"]?></div>
-      <div class="text-xs uppercase tracking-widest text-gray-400">Articles</div>
-    </div>
-    <div class="text-center">
-      <div class="text-2xl font-serif font-bold"><?=$stats["nb_auteurs"]?></div>
-      <div class="text-xs uppercase tracking-widest text-gray-400">Auteurs</div>
-    </div>
-    <div class="text-center">
-      <div class="text-2xl font-serif font-bold"><?=number_format($stats["nb_lecteurs"])?></div>
-      <div class="text-xs uppercase tracking-widest text-gray-400">Lecteurs</div>
-    </div>
-    <div class="text-center">
-      <div class="text-2xl font-serif font-bold">4 ans</div>
-      <div class="text-xs uppercase tracking-widest text-gray-400">Que ça dure</div>
-    </div>
-  </div>
-
   <!-- Charte -->
   <h2 class="text-2xl font-serif font-bold mb-8">Ce qu'on tient pour vrai.</h2>
   <?php

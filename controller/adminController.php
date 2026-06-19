@@ -32,7 +32,7 @@ $valider = function() {
 // Rejeter un article
 $rejeter = function() {
     if (!hasRole("admin")) { redirectTo("lecteur","home"); }
-    $id   = (int)($_REQUEST["id"] ?? 0);
+    $id = (int)($_REQUEST["id"] ?? 0);
     $note = trim($_POST["note_rejet"] ?? "");
     rejeterArticle($id, $note);
     $_SESSION["flash"] = ["message"=>"Article rejeté.","type"=>"success"];
@@ -85,14 +85,12 @@ $activer = function() {
 $categories = function() {
     if (!hasRole("admin")) { redirectTo("lecteur","home"); }
 
-    $errors     = [];
+    $errors = [];
     if (isset($_POST["creer"])) {
-        $nom  = trim($_POST["nom"] ?? "");
-        $slug = trim($_POST["slug"] ?? "");
+        $nom = trim($_POST["nom"] ?? "");
         isEmpty("nom", $nom, $errors, "Nom obligatoire");
         if (validate($errors)) {
-            if (empty($slug)) $slug = genererSlug($nom);
-            creerCategorie($nom, $slug);
+            creerCategorie($nom);
             $_SESSION["flash"] = ["message"=>"Catégorie créée !","type"=>"success"];
             redirectTo("admin","categories");
         }
@@ -105,8 +103,8 @@ $categories = function() {
 // Supprimer catégorie
 $deleteCategorie = function() {
     if (!hasRole("admin")) { redirectTo("lecteur","home"); }
-    $id  = (int)($_REQUEST["id"] ?? 0);
-    $ok  = supprimerCategorie($id);
+    $id = (int)($_REQUEST["id"] ?? 0);
+    $ok = supprimerCategorie($id);
     $msg = $ok ? "Catégorie supprimée." : "Impossible : des articles utilisent cette catégorie.";
     $_SESSION["flash"] = ["message"=>$msg, "type"=>$ok?"success":"error"];
     redirectTo("admin","categories");
@@ -129,24 +127,6 @@ $deleteComment = function() {
     redirectTo("admin","commentaires");
 };
 
-// Masquer commentaire
-$hideComment = function() {
-    if (!hasRole("admin")) { redirectTo("lecteur","home"); }
-    $id = (int)($_REQUEST["id"] ?? 0);
-    masquerCommentaire($id);
-    $_SESSION["flash"] = ["message"=>"Commentaire masqué.","type"=>"success"];
-    redirectTo("admin","commentaires");
-};
-
-// Garder commentaire
-$keepComment = function() {
-    if (!hasRole("admin")) { redirectTo("lecteur","home"); }
-    $id = (int)($_REQUEST["id"] ?? 0);
-    garderCommentaire($id);
-    $_SESSION["flash"] = ["message"=>"Commentaire remis visible.","type"=>"success"];
-    redirectTo("admin","commentaires");
-};
-
 // Formulaire créer un compte
 $newCompte = function() {
     if (!hasRole("admin")) { redirectTo("lecteur","home"); }
@@ -157,10 +137,10 @@ $newCompte = function() {
 $saveCompte = function() {
     if (!hasRole("admin")) { redirectTo("lecteur","home"); }
     $errors = [];
-    isEmpty("nom", $_POST["nom"] ?? "",          $errors, "Nom obligatoire");
-    isEmpty("prenom", $_POST["prenom"] ?? "",        $errors, "Prénom obligatoire");
+    isEmpty("nom", $_POST["nom"] ?? "", $errors, "Nom obligatoire");
+    isEmpty("prenom", $_POST["prenom"] ?? "", $errors, "Prénom obligatoire");
     isEmpty("email",$_POST["email"] ?? "",         $errors, "Email obligatoire");
-    isEmpty("mot_de_passe", $_POST["mot_de_passe"] ?? "",  $errors, "Mot de passe obligatoire");
+    isEmpty("mot_de_passe", $_POST["mot_de_passe"] ?? "", $errors, "Mot de passe obligatoire");
 
     if (validate($errors)) {
         if (!isMail($_POST["email"])) {
@@ -202,8 +182,6 @@ $actions = [
     "deleteCategorie"=> $deleteCategorie,
     "commentaires" => $commentaires,
     "deleteComment" => $deleteComment,
-    "hideComment" => $hideComment,
-    "keepComment"=> $keepComment,
     "newCompte"  => $newCompte,
     "saveCompte" => $saveCompte,
 ];

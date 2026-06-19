@@ -45,9 +45,7 @@ $authors = function() {
 
 // Page à propos
 $about = function() {
-    $stats = getStatsGlobales();
-    $auteurs = getAllAuteurs();
-    loadView("lecteurs/about", compact("stats","auteurs"));
+    loadView("lecteurs/about");
 };
 
 // Ajouter un commentaire (POST)
@@ -71,9 +69,9 @@ $signaler = function() {
         $_SESSION["flash"] = ["message"=>"Connectez-vous pour signaler.","type"=>"error"];
         redirectTo("auth","login");
     }
-    $type = trim($_POST["type"]      ?? "");
+    $type = trim($_POST["type"] ?? "");
     $cibleId = (int)($_POST["cible_id"] ?? 0);
-    $motif = trim($_POST["motif"]     ?? "");
+    $motif = trim($_POST["motif"] ?? "");
     $articleId = (int)($_POST["article_id"] ?? 0);
     if (in_array($type,["article","commentaire"]) && $cibleId > 0 && !empty($motif)) {
         ajouterSignalement($type, $cibleId, $motif, $_SESSION["user"]["id"]);
@@ -101,6 +99,6 @@ $action = $_REQUEST["action"] ?? "home";
 if (array_key_exists($action, $actions)) {
     $actions[$action]();
 } else {
-    echo "Action introuvable — lecteur";
+    echo "Action introuvable  lecteur";
     exit();
 }

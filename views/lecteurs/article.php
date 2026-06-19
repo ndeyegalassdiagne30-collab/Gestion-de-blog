@@ -23,7 +23,7 @@
     </div>
     <div>
       <p class="text-sm font-semibold"><?=e($article["auteur_prenom"]." ".$article["auteur_nom"])?></p>
-      <p class="text-xs text-gray-400"><?=formatDate($article["created_at"])?> · <?=$article["temps_lecture"]?> min de lecture</p>
+      <p class="text-xs text-gray-400"><?=formatDate($article["created_at"])?></p>
     </div>
     <?php if(isConnected()): ?>
       <div class="ml-auto">

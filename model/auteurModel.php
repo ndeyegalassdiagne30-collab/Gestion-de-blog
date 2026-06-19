@@ -27,16 +27,14 @@ function getMonArticle(int $id, int $auteurId) {
 
 // Crée un article
 function creerArticle(array $d):void {
-    $sql = "INSERT INTO articles (titre, slug, contenu, resume, auteur_id, categorie_id, temps_lecture, statut)
-            VALUES (:titre, :slug, :contenu, :resume, :auteur_id, :categorie_id, :temps_lecture, :statut)";
+    $sql = "INSERT INTO articles (titre, contenu, resume, auteur_id, categorie_id, statut)
+            VALUES (:titre, :contenu, :resume, :auteur_id, :categorie_id, :statut)";
     executeUpdate($sql, [
         ":titre" => $d["titre"],
-        ":slug" => $d["slug"],
         ":contenu" => $d["contenu"],
         ":resume" => $d["resume"],
         ":auteur_id" => $d["auteur_id"],
         ":categorie_id"  => $d["categorie_id"],
-        ":temps_lecture" => $d["temps_lecture"],
         ":statut" => $d["statut"],
     ]);
 }
@@ -63,16 +61,6 @@ function supprimerArticle(int $id, int $auteurId):void {
                   [":id" => $id, ":auteur_id" => $auteurId]);
 }
 
-// Vérifie si un slug existe déjà
-function slugExiste(string $slug, ?int $excludeId = null):bool {
-    if ($excludeId) {
-        return executeSelect("SELECT id FROM articles WHERE slug=:slug AND id!=:id LIMIT 1",
-                             [":slug"=>$slug, ":id"=>$excludeId], true) !== false;
-    }
-    return executeSelect("SELECT id FROM articles WHERE slug=:slug LIMIT 1",
-                         [":slug"=>$slug], true) !== false;
-}
-
 // Commentaires reçus sur les articles de l'auteur
 function getCommentairesPourAuteur(int $auteurId):array {
     $sql = "SELECT co.*, a.titre AS article_titre, a.id AS article_id,
@@ -89,7 +77,6 @@ function getCommentairesPourAuteur(int $auteurId):array {
 // Stats du dashboard auteur
 function getStatsDashboardAuteur(int $auteurId):array {
     $stats = [];
-    $stats["vues_total"] = (int)(executeSelect("SELECT COALESCE(SUM(vues),0) as total FROM articles WHERE auteur_id=:id AND statut='valide'", [":id"=>$auteurId], true)["total"]);
     $stats["nb_articles"] = (int)(executeSelect("SELECT COUNT(*) as total FROM articles WHERE auteur_id=:id AND statut='valide'", [":id"=>$auteurId], true)["total"]);
     $stats["nb_commentaires"] = (int)(executeSelect("SELECT COUNT(*) as total FROM commentaires co JOIN articles a ON co.article_id=a.id WHERE a.auteur_id=:id AND co.statut='visible'", [":id"=>$auteurId], true)["total"]);
     $stats["article_en_cours"]= executeSelect("SELECT * FROM articles WHERE auteur_id=:id AND statut IN ('en_attente','rejete') ORDER BY created_at DESC LIMIT 1", [":id"=>$auteurId], true) ?: null;

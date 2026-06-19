@@ -31,7 +31,6 @@ CREATE TABLE utilisateurs (
 CREATE TABLE categories (
     id  SERIAL PRIMARY KEY,
     nom  VARCHAR(100) NOT NULL UNIQUE,
-    slug VARCHAR(100) NOT NULL UNIQUE,  
     created_at TIMESTAMP DEFAULT NOW()
 );
 
@@ -42,16 +41,13 @@ CREATE TABLE categories (
 CREATE TABLE articles (
     id SERIAL PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
-    slug  VARCHAR(255) NOT NULL UNIQUE,    
     contenu TEXT NOT NULL,
     resume  TEXT,                            
     image_url VARCHAR(500),                    
-    temps_lecture  INT DEFAULT 5,                   
     auteur_id INT NOT NULL,
     categorie_id INT NOT NULL,
     statut VARCHAR(20) NOT NULL DEFAULT 'brouillon',
     note_rejet TEXT,                           
-    vues INT DEFAULT 0,                   
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
 
@@ -115,20 +111,20 @@ VALUES (
     'Diagne',
     'Ndeye',
     'ndeyediagne@blog.com',
-    'password',
+    'password123',
     1
 );
 
 
 -- Quelques catégories de départ
-INSERT INTO categories (nom, slug) VALUES
-    ('Ingénierie', 'ingenierie'),
-    ('Design','design'),
-    ('Produit', 'produit'),
-    ('Intelligence Artificielle', 'ia'),
-    ('DevOps',   'devops'),
-    ('Carrière', 'carriere'),
-    ('Open Source', 'open-source');
+INSERT INTO categories (nom) VALUES
+    ('Ingénierie'),
+    ('Design'),
+    ('Produit'),
+    ('Intelligence Artificielle'),
+    ('DevOps'),
+    ('Carrière'),
+    ('Open Source');
 
 
 
@@ -137,15 +133,4 @@ INSERT INTO categories (nom, slug) VALUES
 
 
 
-    -- TABLE : likes
 
--- CREATE TABLE likes (
---     id              SERIAL PRIMARY KEY,
---     article_id      INT NOT NULL,
---     utilisateur_id  INT NOT NULL,
---     created_at      TIMESTAMP DEFAULT NOW(),
-
---     UNIQUE (article_id, utilisateur_id),  -- un utilisateur = un like par article
---     FOREIGN KEY (article_id)     REFERENCES articles(id) ON DELETE CASCADE,
---     FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id)
--- );

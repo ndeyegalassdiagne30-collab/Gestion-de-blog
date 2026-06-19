@@ -10,7 +10,7 @@ function getStatsDashboardAdmin():array {
     $stats["signalements_ouverts"] = (int)executeSelect("SELECT COUNT(*) as t FROM signalements WHERE statut='ouvert'", [], true)["t"];
     $stats["file_moderation"] = executeSelect("SELECT a.*, u.nom AS auteur_nom, u.prenom AS auteur_prenom, c.nom AS cat_nom FROM articles a JOIN utilisateurs u ON a.auteur_id=u.id JOIN categories c ON a.categorie_id=c.id WHERE a.statut='en_attente' ORDER BY a.created_at ASC LIMIT 5");
     $stats["signalements_recents"] = executeSelect("SELECT s.*, u.nom AS signaleur_nom, u.prenom AS signaleur_prenom FROM signalements s JOIN utilisateurs u ON s.signale_par=u.id ORDER BY s.created_at DESC LIMIT 5");
-    $stats["categories_actives"] = executeSelect("SELECT c.*, COUNT(a.id) AS nb_articles, COALESCE(SUM(a.vues),0) AS vues_total, COUNT(DISTINCT a.auteur_id) AS nb_auteurs FROM categories c LEFT JOIN articles a ON c.id=a.categorie_id AND a.statut='valide' GROUP BY c.id ORDER BY nb_articles DESC LIMIT 5");
+    $stats["categories_actives"] = executeSelect("SELECT c.*, COUNT(a.id) AS nb_articles, COUNT(DISTINCT a.auteur_id) AS nb_auteurs FROM categories c LEFT JOIN articles a ON c.id=a.categorie_id AND a.statut='valide' GROUP BY c.id ORDER BY nb_articles DESC LIMIT 5");
     return $stats;
 }
 
@@ -61,8 +61,8 @@ function getAllCategoriesAdmin():array {
     return executeSelect("SELECT c.*, COUNT(DISTINCT a.id) AS nb_articles, COUNT(DISTINCT a.auteur_id) AS nb_auteurs FROM categories c LEFT JOIN articles a ON c.id=a.categorie_id AND a.statut='valide' GROUP BY c.id ORDER BY c.nom ASC");
 }
 
-function creerCategorie(string $nom, string $slug):void {
-    executeUpdate("INSERT INTO categories (nom, slug) VALUES (:nom, :slug)", [":nom"=>$nom, ":slug"=>$slug]);
+function creerCategorie(string $nom):void {
+    executeUpdate("INSERT INTO categories (nom) VALUES (:nom)", [":nom"=>$nom]);
 }
 
 function supprimerCategorie(int $id):bool {
@@ -82,7 +82,7 @@ function creerCompteAdmin(string $nom, string $prenom, string $email, string $md
         ":nom" => $nom,
         ":prenom" => $prenom,
         ":email" => $email,
-        ":mdp" => password_hash($mdp, PASSWORD_DEFAULT),
+        ":mdp" => $mdp,
         ":role_id" => $roleId,
     ]);
 }
@@ -101,14 +101,6 @@ function getAllCommentairesAdmin(?string $filtre = null):array {
     }
     $sql .= " ORDER BY co.created_at DESC";
     return executeSelect($sql);
-}
-
-function masquerCommentaire(int $id):void {
-    executeUpdate("UPDATE commentaires SET statut='cache' WHERE id=:id", [":id"=>$id]);
-}
-
-function garderCommentaire(int $id):void {
-    executeUpdate("UPDATE commentaires SET statut='visible' WHERE id=:id", [":id"=>$id]);
 }
 
 function supprimerCommentaireAdmin(int $id):void {

@@ -4,7 +4,7 @@
 <section class="max-w-5xl mx-auto px-6 py-16">
   <p class="text-xs tracking-widest uppercase text-gray-400 mb-4"> <?=date('M Y')?></p>
   <h1 class="text-5xl font-serif font-black leading-tight tracking-tight text-gray-900 mb-6 max-w-3xl">
-    Pour les gens qui <em class="text-green-700">font</em> des produits.
+    Pour les gens qui font des produits.
   </h1>
   <p class="text-gray-500 max-w-lg leading-relaxed mb-8">
     Ecole 221 publie chaque semaine des essais longs sur le code, le design et le métier.
@@ -79,8 +79,6 @@
               <span><?=e($article["auteur_prenom"]." ".$article["auteur_nom"])?></span>
               <span>·</span>
               <span><?=formatDate($article["created_at"])?></span>
-              <span>·</span>
-              <span><?=$article["temps_lecture"]?> min</span>
             </div>
           </a>
         </article>
@@ -102,7 +100,6 @@
           <div>
             <p class="text-xs uppercase tracking-widest text-gray-400 mb-1"><?=e($art["categorie_nom"])?></p>
             <p class="font-serif font-bold text-sm leading-snug"><?=e($art["titre"])?></p>
-            <p class="text-xs text-gray-400 mt-1"><?=number_format($art["vues"])?> lecteurs</p>
           </div>
         </a>
       <?php endforeach; ?>

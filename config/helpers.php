@@ -1,6 +1,6 @@
 <?php
 
-// HELPERS — Fonctions utilitaires
+// HELPERS Fonctions utilitaires
 
 // Affiche une variable de façon lisible (pour déboguer)
 function dd($test) {
@@ -58,14 +58,6 @@ function auth():void {
     }
 }
 
-// Protège une page ET vérifie le rôle
-function authRole(string $role):void {
-    auth();
-    if (!hasRole($role)) {
-        redirectTo("lecteur","home");
-    }
-}
-
 // Compte le nombre de lignes dans une table
 function countTable(string $table):int {
     $sql = "SELECT COUNT(*) as total FROM $table";
@@ -75,15 +67,6 @@ function countTable(string $table):int {
 // Protège contre les attaques XSS (toujours utiliser avant d'afficher)
 function e(string $valeur):string {
     return htmlspecialchars($valeur, ENT_QUOTES, 'UTF-8');
-}
-
-// Génère un slug depuis un texte
-function genererSlug(string $texte):string {
-    $texte = mb_strtolower($texte, 'UTF-8');
-    $accents = ['à'=>'a','â'=>'a','é'=>'e','è'=>'e','ê'=>'e','ë'=>'e','î'=>'i','ï'=>'i','ô'=>'o','ù'=>'u','û'=>'u','ç'=>'c'];
-    $texte = strtr($texte, $accents);
-    $texte = preg_replace('/[^a-z0-9]+/', '-', $texte);
-    return trim($texte, '-');
 }
 
 // Formate une date en français lisible
@@ -101,7 +84,3 @@ function extraire(string $texte, int $longueur = 150):string {
     return mb_substr($texte, 0, $longueur).'…';
 }
 
-// Calcule le temps de lecture estimé
-function tempsLecture(string $texte):int {
-    return max(1, (int)ceil(str_word_count(strip_tags($texte)) / 200));
-}

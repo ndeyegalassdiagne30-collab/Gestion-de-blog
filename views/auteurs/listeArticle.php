@@ -42,7 +42,6 @@
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Titre</th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Catégorie</th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Vues</th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
             <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
           </tr>
@@ -66,7 +65,6 @@
                   <?=$labels[$a["statut"]]??strtoupper($a["statut"])?>
                 </span>
               </td>
-              <td class="px-6 py-4 text-sm text-gray-500"><?=number_format($a["vues"])?></td>
               <td class="px-6 py-4 text-sm text-gray-400"><?=formatDate($a["created_at"])?></td>
               <td class="px-6 py-4 text-right">
                 <div class="flex justify-end gap-2">
@@ -82,7 +80,7 @@
         </tbody>
         <tfoot>
           <tr>
-            <td colspan="6" class="px-6 py-3 text-xs text-gray-400 border-t border-gray-100">
+            <td colspan="5" class="px-6 py-3 text-xs text-gray-400 border-t border-gray-100">
               <?=count($articles)?> article(s)
             </td>
           </tr>

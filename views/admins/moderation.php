@@ -2,7 +2,7 @@
 <header class="px-10 mt-8 mb-6 flex items-center justify-between">
   <div>
     <h2 class="text-2xl font-bold text-gray-900">Modération</h2>
-    <p class="text-sm text-gray-500 mt-1">Articles en attente de validation éditoriale.</p>
+    <p class="text-sm text-gray-500 mt-1">.</p>
   </div>
   <div class="flex gap-2">
     <a href="<?=path("admin","moderation")?>"
@@ -64,7 +64,6 @@
                 <?=strtoupper(substr($articleActif["auteur_prenom"],0,1).substr($articleActif["auteur_nom"],0,1))?>
               </div>
               <span class="text-sm font-medium"><?=e($articleActif["auteur_prenom"]." ".$articleActif["auteur_nom"])?></span>
-              <span class="text-xs text-gray-400"><?=$articleActif["temps_lecture"]?> min</span>
             </div>
 
             <!-- Extrait du contenu -->
@@ -77,11 +76,8 @@
               <input type="hidden" name="controller" value="admin">
               <input type="hidden" name="action"     value="rejeter">
               <input type="hidden" name="id"         value="<?=$articleActif["id"]?>">
-              <textarea name="note_rejet" rows="2"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm resize-none focus:outline-none focus:border-gray-500 mb-4 text-gray-400"
-                        placeholder="Note interne pour l'auteur (visible uniquement si rejet)"><?=e($articleActif["note_rejet"]??"")?></textarea>
 
-              <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+<div class="flex items-center justify-between border-t border-gray-100 pt-4">
                 <a href="<?=path("lecteur","article",["id"=>$articleActif["id"]])?>" target="_blank"
                    class="text-sm text-gray-500 hover:text-gray-900">
                    Aperçu complet

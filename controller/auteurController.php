@@ -36,7 +36,7 @@ $saveArticle = function() {
 
     if (!validate($errors)) {
         $categories = getAllCategories();
-        $article    = null;
+        $article = null;
         loadView("auteurs/ajoutArticle", compact("categories","article","errors"), "side");
         return;
     }
@@ -47,19 +47,12 @@ $saveArticle = function() {
     $categorieId = (int)$_POST["categorie_id"];
     $statut = ($_POST["statut"] ?? "") === "brouillon" ? "brouillon" : "en_attente";
 
-    // Générer slug unique
-    $slug = genererSlug($titre);
-    $base = $slug; $i = 1;
-    while (slugExiste($slug)) { $slug = $base."-".$i; $i++; }
-
     creerArticle([
         "titre" => $titre,
-        "slug" => $slug,
         "contenu" => $contenu,
         "resume" => $resume,
         "auteur_id" => $_SESSION["user"]["id"],
         "categorie_id" => $categorieId,
-        "temps_lecture"=> tempsLecture($contenu),
         "statut" => $statut,
     ]);
 

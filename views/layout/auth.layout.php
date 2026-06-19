@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ecole 221 — Connexion</title>
   <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 
 <body class="bg-gradient-to-br from-gray-900 to-gray-800 font-sans antialiased min-h-screen flex items-center justify-center p-4">

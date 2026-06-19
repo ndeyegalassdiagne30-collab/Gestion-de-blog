@@ -18,7 +18,7 @@ $login = function() {
         if (validate($errors)) {
             $user = trouverParEmail($_POST["email"]);
 
-            if ($user && password_verify($_POST["mot_de_passe"], $user["mot_de_passe"])) {
+            if ($user && $_POST["mot_de_passe"] === $user["mot_de_passe"]) {
                 if ($user["statut"] === "suspendu") {
                     $errors["connect"] = "Votre compte est suspendu.";
                 } else {

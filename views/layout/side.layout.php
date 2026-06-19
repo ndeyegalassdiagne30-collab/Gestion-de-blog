@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ecole 221 — Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <!-- Même structure que le professeur : sidebar fixe + contenu décalé -->
 <body class="bg-gray-50 font-sans antialiased flex">

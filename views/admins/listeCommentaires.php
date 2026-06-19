@@ -47,16 +47,7 @@
             <p class="text-sm text-gray-600 mb-3"><?=e($com["contenu"])?></p>
             <!-- Actions — même style que le professeur -->
             <div class="flex gap-2">
-              <a href="<?=path("admin","keepComment",["id"=>$com["id"]])?>"
-                 class="px-3 py-1.5 text-xs border border-gray-300 rounded-md hover:bg-gray-50">
-                Garder
-              </a>
-              <a href="<?=path("admin","hideComment",["id"=>$com["id"]])?>"
-                 class="px-3 py-1.5 text-xs border border-gray-300 rounded-md hover:bg-gray-50"
-                 onclick="return confirm('Masquer ce commentaire ?')">
-                Masquer
-              </a>
-              <a href="<?=path("admin","deleteComment",["id"=>$com["id"]])?>"
+<a href="<?=path("admin","deleteComment",["id"=>$com["id"]])?>"
                  class="inline-flex items-center px-3 py-1.5 bg-red-600 text-white text-xs rounded-md hover:bg-red-700"
                  onclick="return confirm('Supprimer définitivement ?')">
                 Supprimer

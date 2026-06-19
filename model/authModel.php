@@ -24,7 +24,7 @@ function creerCompte(string $nom, string $prenom, string $email, string $mdp, in
         ":nom" => $nom,
         ":prenom" => $prenom,
         ":email" => $email,
-        ":mdp" => password_hash($mdp, PASSWORD_DEFAULT),
+        ":mdp" => $mdp,
         ":role_id" => $roleId,
     ]);
 }

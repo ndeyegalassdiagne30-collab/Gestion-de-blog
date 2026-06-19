@@ -16,11 +16,7 @@
 
 <!-- Cartes stats--> 
 <section class="px-10 mt-6">
-  <div class="grid grid-cols-4 gap-5">
-    <div class="bg-white rounded-xl border border-gray-200 p-5">
-      <p class="text-xs uppercase tracking-widest text-gray-400 mb-2">Vues total</p>
-      <p class="text-2xl font-bold text-gray-900"><?=number_format($stats["vues_total"])?></p>
-    </div>
+  <div class="grid grid-cols-3 gap-5">
     <div class="bg-white rounded-xl border border-gray-200 p-5">
       <p class="text-xs uppercase tracking-widest text-gray-400 mb-2">Articles publiés</p>
       <p class="text-2xl font-bold text-gray-900"><?=$stats["nb_articles"]?></p>

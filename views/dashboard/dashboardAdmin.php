@@ -111,7 +111,6 @@
         <tr>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Catégorie</th>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Articles</th>
-          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Vues total</th>
           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Auteurs actifs</th>
         </tr>
       </thead>
@@ -120,7 +119,6 @@
           <tr class="hover:bg-gray-50">
             <td class="px-6 py-3 font-medium text-sm"><?=e($cat["nom"])?></td>
             <td class="px-6 py-3 text-sm text-gray-600"><?=$cat["nb_articles"]?></td>
-            <td class="px-6 py-3 text-sm text-gray-600"><?=number_format($cat["vues_total"])?></td>
             <td class="px-6 py-3 text-sm text-gray-600"><?=$cat["nb_auteurs"]?></td>
           </tr>
         <?php endforeach; ?>

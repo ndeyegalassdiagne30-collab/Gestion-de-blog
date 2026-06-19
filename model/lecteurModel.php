@@ -3,7 +3,7 @@ require_once(ROOT."bd/database.php");
 
 // Retourne les articles publiés avec auteur et catégorie
 function getAllArticlesPublies(int $limit = 6, int $offset = 0):array {
-    $sql = "SELECT a.*, c.nom AS categorie_nom, c.slug AS categorie_slug,
+    $sql = "SELECT a.*, c.nom AS categorie_nom,
                    u.nom AS auteur_nom, u.prenom AS auteur_prenom
             FROM articles a
             JOIN categories c ON a.categorie_id = c.id
@@ -31,11 +31,7 @@ function getArticlePublicById(int $id) {
             JOIN utilisateurs u ON a.auteur_id = u.id
             WHERE a.id = :id AND a.statut = 'valide'
             LIMIT 1";
-    $article = executeSelect($sql, [":id" => $id], true);
-    if ($article) {
-        executeUpdate("UPDATE articles SET vues = vues + 1 WHERE id = :id", [":id" => $id]);
-    }
-    return $article;
+    return executeSelect($sql, [":id" => $id], true);
 }
 
 // Retourne les articles d'une catégorie
@@ -58,7 +54,7 @@ function getArticlesPopulaires(int $limit = 4):array {
          JOIN categories c ON a.categorie_id = c.id
          JOIN utilisateurs u ON a.auteur_id = u.id
          WHERE a.statut = 'valide'
-         ORDER BY a.vues DESC
+         ORDER BY a.created_at DESC
          LIMIT :limit"
     );
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
